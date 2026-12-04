@@ -1,0 +1,18 @@
+# Windows 11  Python 3.11.7  Microsoft Windows [Version 10.0.26100]
+# 命令：python tools/selfcheck.py
+#   （gen → verify → pytest → inject → mutate → build_docs → make_zip
+#     → 解压到全新空目录 → 校验和 → 再跑一遍 gen，任何一步非零即失败）
+# 两条如实说明：
+#   1) 本日志是**运行记录快照**。zip 自身的字节数与 sha256 写在交付说明里，
+#      包内文档一律不自指自身校验和（否则重打包一次就自相矛盾）。
+#   2) docs/shots/ 是浏览器渲染产物，进 zip 但**不进 SHA256SUMS**——换浏览器或换平台
+#      重新生成后字节就会变，列进校验和会让买家跑一遍 gen 就 mismatch。
+[ OK ] tools/gen.py             examples=12 categories=3
+[ OK ] tools/verify.py          SUMMARY 33/33 PASS
+[ OK ] -m pytest tests -q       .............                                                            [100%]
+[ OK ] tools/inject.py          INJECT PASS（抓到 23/23，未抓 0，注入失效 0）
+[ OK ] tools/mutate.py          MUTATION PASS（9/9 被抓到）
+[ OK ] tools/build_docs.py      verify_rc=0 verify_lines=33 pii scanned=53 hits=0 (recheck 53/0)
+[ OK ] tools/make_zip.py        FILES 57  SHA256SUMS 40  ZIP 1110949 bytes  sha256 （已抹除）
+[ OK ] 解压后校验和 40 条，不一致 0 条
+[ OK ] 全新目录重跑 gen 后校验和 40 条，不一致 0 条（无）

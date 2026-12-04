@@ -1,0 +1,29 @@
+# Windows 11  Python 3.11.7 —— python tools/inject.py（反向判据 23 处）
+# 每行 [CAUGHT] 都是「故意改坏后 verify 正确地变红」，这是它应该有的样子；
+# 要看的只有 [MISSED]（判据无判别力）与 [INVALID]（注入本身失效）。
+[ OK ] 原件必须全绿 rc=0 SUMMARY 33/33 PASS
+[CAUGHT] I01 [AC1] 流程条从 4 个节点减为 3 个（删掉运营总监） -> 测试正确地变红了 SUMMARY 29/33 PASS
+[CAUGHT] I02 [AC1] 第 1 档也判到总经理（三张画板全走到同一级） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I03 [AC1] 第 1 档上界从 5 改为 6（边界 5.01 判错档） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I04 [AC1] 节点名称改一个字（招商主管 → 招商经理） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I05 [AC1] 第三档也停在总监（第 3、4 节点无区别，两张画板变得一样） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I06 [AC2] 驳回恒可提交（空原因也放行） -> 测试正确地变红了 SUMMARY 31/33 PASS
+[CAUGHT] I07 [AC2] 驳回恒不可提交（按钮永远禁用，「空原因不能提交」这条照样通过） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I08 [AC2] 空白字符被当成已填写（只判 len 不判 strip） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I09 [AC2] 一刀切：同意按钮也被禁用（同意与驳回共用同一判定） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I10 [AC3] 整列全高亮：V2 把 L4 也改了，4 行成交价全变（判别点消失） -> 测试正确地变红了 SUMMARY 28/33 PASS
+[CAUGHT] I11 [AC3] 一个字段都不高亮（变化清单恒为空） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I12 [AC3] 全部字段都算变化（把未变的 enterprise 也弄成不同） -> 测试正确地变红了 SUMMARY 29/33 PASS
+[CAUGHT] I13 [AC3] V2 与 V1 完全相同（没有修改重提这回事） -> 测试正确地变红了 SUMMARY 29/33 PASS
+[CAUGHT] I14 [AC4] 超时阈值从 48 改为 24（很多行被误标超时） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I15 [AC4] 超时判定改成 >=（恰好 48.00h 的 A2 被误标） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I16 [AC4] 超时判定改成永不超时（一行都不标） -> 测试正确地变红了 SUMMARY 30/33 PASS
+[CAUGHT] I17 [AC4] 超时行只标「已超 48 小时」但删掉「已通知上级」 -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I18 [AC5] 空态文案与冲突文案混用（同一句） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I19 [AC5] 提交失败文案与冲突文案混用 -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I20 [AC5] 空态帧被替换成冲突帧的文案（三帧有两帧实质相同） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I21 [范围] 权限上限从 8 改为 20（超权限明细一行都不触发） -> 测试正确地变红了 SUMMARY 29/33 PASS
+[CAUGHT] I22 [范围] 标签页少一个（去掉「我发起的」） -> 测试正确地变红了 SUMMARY 32/33 PASS
+[CAUGHT] I23 [范围] 审批人改成发起人本人（违反「审批人不能是发起人本人」） -> 测试正确地变红了 SUMMARY 32/33 PASS
+交付树只读校验：OK 未改动
+INJECT PASS（抓到 23/23，未抓 0，注入失效 0）
